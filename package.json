@@ -1,0 +1,19 @@
+{
+  "name": "image-converter",
+  "version": "1.0.0",
+  "description": "Converts images to different formats",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "electron": "^36.4.0"
+  },
+  "dependencies": {
+    "fs-extra": "^11.3.0",
+    "heic-convert": "^2.1.0",
+    "image-to-pdf": "^3.0.2",
+    "sharp": "^0.34.2"
+  }
+}

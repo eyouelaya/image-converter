@@ -1,0 +1,33 @@
+/* Drag-and-Drop Area */
+#dropZone {
+    border: 2px dashed #ccc;
+    padding: 20px;
+    text-align: center;
+  }
+  
+  /* File List */
+  ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  li {
+    margin: 5px 0;
+  }
+  
+  /* Split Lists */
+  .split-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  
+  .list-container {
+    width: 45%;
+    border: 1px solid #ccc;
+    padding: 10px;
+  }
+  
+  .list-container h3 {
+    margin-top: 0;
+  }

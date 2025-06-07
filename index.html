@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Image Converter</title>
+  <link rel="stylesheet" href="styles.css"> <!-- Link the CSS file -->
+</head>
+<body>
+  <h1>Image Converter</h1>
+  
+  <!-- Drag-and-Drop Area -->
+  <div id="dropZone">
+    Drag and drop files here
+  </div>
+  
+  <!-- File Input for Multiple Files -->
+  <input type="file" id="inputPath" accept=".jpg,.jpeg,.png,.heic,.webp,.tiff" multiple />
+  
+  <select id="format">
+    <option value="jpeg">JPEG</option>
+    <option value="png">PNG</option>
+    <option value="webp">WEBP</option>
+    <option value="tiff">TIFF</option> 
+    <option value="pdf">PDF</option>
+  </select>
+  
+  <button id="convertBtn">Convert</button>
+  
+  <!-- Split Lists -->
+  <div class="split-container">
+    <!-- Files to be converted -->
+    <div class="list-container">
+      <h3>Files to be Converted</h3>
+      <ul id="fileList">
+        <!-- File names will be dynamically added here -->
+      </ul>
+    </div>
+    
+    <!-- Converted files -->
+    <div class="list-container">
+      <h3>Converted Files</h3>
+      <ul id="convertedList">
+        <!-- Converted file names will be dynamically added here -->
+      </ul>
+    </div>
+  </div>
+  
+  <script src="renderer.js" defer></script>
+</body>
+</html>
