@@ -5,25 +5,39 @@
   <link rel="stylesheet" href="styles.css"> <!-- Link the CSS file -->
 </head>
 <body>
-  <h1>Image Converter</h1>
+  <h1>Convert Images Instantly</h1>
+  <div class="description">
+    <p>The file converter supports two main features: </p>
+    <p>Converting between different image formats and merging multiple images into a single PDF. </p>
+        To use it, upload images in any of the following formats: JPEG, JPG, PNG, HEIC, WEBP, or TIFF. Then, choose your desired 
+        output format or select the option to combine them into a PDF. The output will be saved in the same location of your input files </p>
+  </div>
+  
   
   <!-- Drag-and-Drop Area -->
   <div id="dropZone">
     Drag and drop files here
   </div>
   
-  <!-- File Input for Multiple Files -->
-  <input type="file" id="inputPath" accept=".jpg,.jpeg,.png,.heic,.webp,.tiff" multiple />
-  
-  <select id="format">
-    <option value="jpeg">JPEG</option>
-    <option value="png">PNG</option>
-    <option value="webp">WEBP</option>
-    <option value="tiff">TIFF</option> 
-    <option value="pdf">PDF</option>
-  </select>
-  
-  <button id="convertBtn">Convert</button>
+   <!-- Flex container for input, selector, and button -->
+   <div class="input-container">
+    <!-- File Input for Multiple Files -->
+    <input type="file" id="inputPath"  accept=".jpg,.jpeg,.png,.heic,.webp,.tiff" multiple />
+    
+    
+    <!-- Format Dropdown -->
+    <select id="format">
+      <option value="jpeg">JPEG</option>
+      <option value="png">PNG</option>
+      <option value="webp">WEBP</option>
+      <option value="tiff">TIFF</option> 
+      <option value="pdf">PDF</option>
+    </select>
+    
+    <!-- Convert Button -->
+    <button id="convertBtn">Convert</button>
+    <button id="clearBtn">Clear</button>
+  </div>
   
   <!-- Split Lists -->
   <div class="split-container">
@@ -43,7 +57,9 @@
       </ul>
     </div>
   </div>
-  
+  <footer>
+    <p>Developed EK Apps</p>
+  </footer>
   <script src="renderer.js" defer></script>
 </body>
 </html>
