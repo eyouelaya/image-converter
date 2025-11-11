@@ -16,6 +16,7 @@ Thumbs.db
 dist/
 build/
 out/
+release/
 
 # Electron-specific files
 *.asar

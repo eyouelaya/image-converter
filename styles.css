@@ -1,33 +1,157 @@
-/* Drag-and-Drop Area */
-#dropZone {
-    border: 2px dashed #ccc;
-    padding: 20px;
-    text-align: center;
-  }
-  
-  /* File List */
-  ul {
-    list-style-type: none;
+ /* General styling */
+ body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f2f2f2; /* Light grey background */
+    margin: 0;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
-  
-  li {
-    margin: 5px 0;
+
+  h1 {
+    margin-top: 20px;
+    font-size: 24px;
+    color: #333;
   }
-  
-  /* Split Lists */
+
+  /* Drag-and-Drop Area */
+  #dropZone {
+    width: 80%;
+    height: 100px;
+    border: 2px dashed #2455d2;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #427ab3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+    font-size: 16px;
+  }
+
+  /* Flex container for input, selector, and button */
+  .input-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 35px; /* Space between elements */
+    margin: 20px 0;
+  }
+
+  /* File Input */
+  #inputPath {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    color:#fff;
+    font-size: 14px;
+  }
+
+  /* Format Dropdown */
+  #format {
+    padding: 12px 20px; 
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    font-size: 14px;
+  }
+
+  /* iOS-style Button */
+  #convertBtn {
+    padding: 10px 35px;
+    border: none;
+    border-radius: 3px;
+    background-color: #5e9de1; /* iOS blue */
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+  }
+  #clearBtn {
+    padding: 10px 35px;
+    border: none;
+    border-radius: 3px;
+    background-color: #e95c5c; /* iOS blue */
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+  }
+
+  #convertBtn:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+  }
+
+  /* Split Container */
   .split-container {
     display: flex;
     justify-content: space-between;
-    margin-top: 20px;
+    width: 80%;
+    margin: 20px 0px;
+    gap: 20px; /* Space between the two lists */
   }
-  
-  .list-container {
+
+.list-container {
     width: 45%;
-    border: 1px solid #ccc;
-    padding: 10px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    height: 200px; /* Set a maximum height */
+    overflow-y: auto; /* Enable vertical scrolling */
+}
+
+  h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #333;
   }
-  
-  .list-container h3 {
-    margin-top: 0;
+
+  ul {
+    list-style-type: none; /* Remove numbering */
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    color: #666;
+  }
+
+  li:last-child {
+    border-bottom: none;
+  }
+
+.description {
+    width: 80%; 
+    border-radius: 10px;  
+    font: 13px sans-serif; 
+    color: #666;
+  }
+p {
+    margin: 2px;
+  }
+
+h3{
+    text-decoration: underline #b9b5b5;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
+}
+
+/* Footer styling */
+footer {
+    font-size: 12px; /* Make the text smaller */
+    text-align: right; /* Align the text to the right */
+    margin-right: 20px; /* Add some spacing from the right edge */
+    color: #666; /* Use a subtle grey color */
+    position: fixed; /* Keep the footer fixed at the bottom */
+    bottom: 10px; /* Position it slightly above the bottom edge */
+    width: 100%; /* Ensure it spans the width of the page */
   }

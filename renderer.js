@@ -29,8 +29,7 @@ document.getElementById('inputPath').addEventListener('change', (event) => {
 function addFiles(files) {
     selectedFiles = [...selectedFiles, ...files]; // Append files to the global variable
     console.log('Selected Files:', selectedFiles); // Debug log
-    updateFileList(); // Update the file list in the DOM
-    alert(`${files.length} file(s) added.`);
+    updateFileList(); // Update the file list in the DOM 
 }
 
 // Update File List in the DOM
@@ -112,3 +111,21 @@ function updateConvertedList(selectedFiles, format) {
         convertedList.appendChild(listItem);
     });
 }
+
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+    // Clear the file list
+    const fileList = document.getElementById('fileList');
+    fileList.innerHTML = '';
+  
+    // Clear the converted list
+    const convertedList = document.getElementById('convertedList');
+    convertedList.innerHTML = '';
+  
+    // Optionally, reset the file input
+    const fileInput = document.getElementById('inputPath');
+    fileInput.value = '';
+    selectedFiles = []; // Clear the global variable
+  
+    console.log('Lists cleared!');
+  });
