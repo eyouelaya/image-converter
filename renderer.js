@@ -60,10 +60,54 @@ document.getElementById('convertBtn').addEventListener('click', async () => {
             selectedFiles.map(file => window.api.getFilePath(file))
         );
 
-        // Define a single output path for the PDF or other formats
-        const outputPath = format === 'pdf'
-            ? '/Users/eyouelkenfu/Downloads/output.pdf' // Example output path for PDF
-            : filePaths.map(filePath => filePath.replace(/\.\w+$/, `.${format}`));
+        let outputPath;
+        let saveLocation;
+        
+        if (format === 'pdf') {
+            // For PDF, show save dialog with a single file
+            const defaultFileName = selectedFiles.length === 1 
+                ? selectedFiles[0].name.replace(/\.\w+$/, '.pdf')
+                : 'output.pdf';
+            
+            outputPath = await window.api.showSaveDialog({
+                defaultPath: defaultFileName,
+                filters: [
+                    { name: 'PDF Files', extensions: ['pdf'] }
+                ]
+            });
+            
+            if (!outputPath) {
+                console.log('User cancelled save dialog');
+                return; // User cancelled
+            }
+            saveLocation = outputPath;
+        } else {
+            // For image formats
+            if (selectedFiles.length === 1) {
+                // Single file - show save dialog for specific file
+                const defaultFileName = selectedFiles[0].name.replace(/\.\w+$/, `.${format}`);
+                outputPath = await window.api.showSaveDialog({
+                    defaultPath: defaultFileName,
+                    filters: [
+                        { name: `${format.toUpperCase()} Files`, extensions: [format] }
+                    ]
+                });
+                
+                if (!outputPath) {
+                    console.log('User cancelled save dialog');
+                    return;
+                }
+                saveLocation = outputPath;
+            } else {
+                // Multiple files - save to Downloads folder
+                const downloadsPath = await window.api.getPath('downloads');
+                outputPath = selectedFiles.map(file => {
+                    const fileName = file.name.replace(/\.\w+$/, `.${format}`);
+                    return `${downloadsPath}/${fileName}`;
+                });
+                saveLocation = downloadsPath;
+            }
+        }
 
         console.log('Input Paths:', filePaths);
         console.log('Output Path:', outputPath);
@@ -79,7 +123,7 @@ document.getElementById('convertBtn').addEventListener('click', async () => {
             console.error('Error converting files:', result.error);
             alert(`Failed to convert files: ${result.error}`);
         } else {
-            alert('Conversion completed!');
+            alert(`Conversion completed!\n\nFiles saved to:\n${saveLocation}`);
             updateConvertedList(selectedFiles, format); // Update the converted files list
             selectedFiles = []; // Clear selected files after conversion
             updateFileList(); // Clear the file list in the DOM

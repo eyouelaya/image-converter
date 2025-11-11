@@ -4,7 +4,7 @@ const { default: AutoUnpackNativesPlugin } = require('@electron-forge/plugin-aut
 module.exports = {
   packagerConfig: {
     asar: {
-      unpack:  '**/node_modules/sharp/**'
+      unpack: '**/{sharp,@img}/**'
     }
   },
   rebuildConfig: {},

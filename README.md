@@ -44,4 +44,52 @@ npm install
 npm start
 ```
 
-## Building a Redistributable File
+---
+
+## Building a Redistributable
+
+### Build for Distribution
+
+To create a distributable package (DMG installer for macOS):
+
+```bash
+npm run make
+```
+
+This command will:
+
+- Package the application with all dependencies
+- Create a DMG installer
+- Generate a standalone `.app` file
+
+### Output Locations
+
+After building, you'll find the distributable files in:
+
+- **DMG Installer**: `out/make/image-converter-1.0.0-arm64.dmg`
+  - This is the installer you can share with users
+  - Users can drag the app to their Applications folder
+- **Standalone App**: `out/image-converter-darwin-arm64/image-converter.app`
+  - This is the packaged application
+  - Can be run directly without installation
+
+### Package Only (No Installer)
+
+To package the app without creating a DMG installer:
+
+```bash
+npm run package
+```
+
+This creates only the `.app` file in `out/image-converter-darwin-arm64/`.
+
+---
+
+## Development Scripts
+
+- `npm start` - Start the app in development mode
+- `npm run dev` - Start with auto-reload on file changes
+- `npm run package` - Package the app (no installer)
+- `npm run make` - Build distributable DMG installer
+
+---
