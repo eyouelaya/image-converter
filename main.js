@@ -7,9 +7,7 @@ const fsPromises = require('fs').promises; // Promise-based fs methods
 const fsExtra = require('fs-extra'); // For easier file system operations, especially temp directories
 const convertHeic = require('heic-convert'); // For converting HEIC to other formats
 const { convert, sizes } = require('image-to-pdf'); // Corrected: Destructure 'convert' and 'sizes'
-require('electron-reload')(__dirname, {
-    electron: process.execPath,
-});
+ 
 
 
 // Function to create the main application window
@@ -22,7 +20,7 @@ function createWindow() {
       nodeIntegration: false, // It's safer to keep nodeIntegration off
       contextIsolation: true, // And use contextIsolation for security
     },
-    icon: path.join(__dirname, 'build/icons/app_icon.png')
+    icon: path.join(__dirname, 'build/icons/app_icon.icns')
   });
 
   // Load your HTML file
