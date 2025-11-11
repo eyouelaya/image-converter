@@ -10,4 +10,6 @@ contextBridge.exposeInMainWorld('api', {
         }
     },
     convertImage: (data) => ipcRenderer.invoke('convert-image', data), // Handle image conversion
+    showSaveDialog: (options) => ipcRenderer.invoke('show-save-dialog', options), // Show save dialog
+    getPath: (name) => ipcRenderer.invoke('get-path', name), // Get system paths
 });

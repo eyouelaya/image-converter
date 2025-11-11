@@ -1,5 +1,5 @@
 // main.js
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog } = require('electron');
 const path = require('path');
 const sharp = require('sharp'); // For image format conversion
 const fs = require('fs'); // Node.js file system module
@@ -45,11 +45,26 @@ app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
 
+// IPC handler to show save dialog
+ipcMain.handle('show-save-dialog', async (event, { defaultPath, filters }) => {
+    const result = await dialog.showSaveDialog({
+        defaultPath,
+        filters
+    });
+    return result.filePath; // Returns undefined if user cancels
+});
+
+// IPC handler to get system paths
+ipcMain.handle('get-path', async (event, name) => {
+    return app.getPath(name);
+});
+
 // IPC Main handler for image conversion requests from the renderer process
 ipcMain.handle('convert-image', async (event, { inputPath, outputPath, format }) => {
     // Generate a unique temporary directory for this specific conversion task.
     // This helps isolate files and ensures robust cleanup.
-    const tempDir = path.join(__dirname, 'temp_conversions', Date.now().toString());
+    // Use app.getPath('temp') instead of __dirname to avoid writing inside asar in production
+    const tempDir = path.join(app.getPath('temp'), 'image-converter-temp', Date.now().toString());
 
     try {
         // Ensure the temporary directory exists before proceeding
@@ -116,7 +131,7 @@ ipcMain.handle('convert-image', async (event, { inputPath, outputPath, format })
             console.log('Initiating individual file conversion process...');
             const results = [];
 
-            for (const currentInputPath of pathsToProcess) {
+            for (const [index, currentInputPath] of pathsToProcess.entries()) {
                 const inputBuffer = await fsPromises.readFile(currentInputPath);
                 let processedBuffer = inputBuffer;
 
@@ -131,13 +146,14 @@ ipcMain.handle('convert-image', async (event, { inputPath, outputPath, format })
                 }
 
                 // Determine the output path for individual file conversions
-                // If there's only one input, use the provided outputPath directly.
-                // If multiple inputs, generate individual output paths based on input names.
-                const currentOutputPath = pathsToProcess.length === 1 && inputPath === currentInputPath
-                    ? outputPath
-                    : currentInputPath.replace(/\.\w+$/, `.${format}`);
+                // If outputPath is an array, use the corresponding index
+                // If outputPath is a string, use it directly (single file case)
+                const currentOutputPath = Array.isArray(outputPath) 
+                    ? outputPath[index]
+                    : outputPath;
 
                 console.log(`Converting image to ${format.toUpperCase()} using Sharp: ${currentInputPath}`);
+                console.log(`Output will be saved to: ${currentOutputPath}`);
                 await sharp(processedBuffer)
                     .toFormat(format) // Convert to the desired final format (e.g., 'jpeg', 'png', 'webp')
                     .toFile(currentOutputPath);
